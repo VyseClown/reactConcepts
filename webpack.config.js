@@ -7,7 +7,9 @@ module.exports = {
     filename: "bundle.js"
   },
   devServer: {
-    contentBase: path.resolve(__dirname, "public")
+    static: {
+      directory: path.resolve(__dirname, "public")
+    }
   },
   module: {
     rules: [
@@ -24,7 +26,7 @@ module.exports = {
       },
       {
         test: /.*\.(gif|png|jpe?g)$/i,
-        loader: "file-loader"
+        type: "asset/resource"
       }
     ]
   }
